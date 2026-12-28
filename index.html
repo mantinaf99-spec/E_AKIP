@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>e-AKIP OPD — Inspektorat Daerah Kabupaten Way Kanan</title>
+  <meta name="description" content="Portal Evaluasi Akuntabilitas Kinerja Instansi Pemerintah (e-AKIP OPD) Inspektorat Daerah Kabupaten Way Kanan — PermenPANRB No. 88 Tahun 2021." />
+  <meta name="theme-color" content="#0f2347" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="e-AKIP WK" />
+  <meta property="og:title" content="e-AKIP OPD — Inspektorat Daerah Kabupaten Way Kanan" />
+  <meta property="og:description" content="Sistem Evaluasi AKIP OPD berbasis PermenPANRB No. 88 Tahun 2021." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo-waykanan.png" />
+  <link rel="apple-touch-icon" href="logo-waykanan.png" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0f2347;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Plus Jakarta Sans", Arial, sans-serif;
+    }
+    #gas-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: 0;
+      display: block;
+      background: #f1f5f9;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    #gas-frame.ready {
+      opacity: 1;
+    }
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #f8fafc;
+      background: radial-gradient(circle at top right, #1d4ed8 0%, #0f2347 52%, #071226 100%);
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+      animation: pulseLogo 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .splash-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .splash-sub {
+      margin: 6px 0 22px;
+      font-size: 13px;
+      color: #cbd5e1;
+      max-width: 340px;
+      line-height: 1.45;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #f59e0b;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .splash-hint {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .fallback-box {
+      display: none;
+      margin-top: 20px;
+      max-width: 360px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(15, 35, 71, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .fallback-box.show {
+      display: block;
+    }
+    .fallback-box p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      appearance: none;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-gold {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .config-warning {
+      max-width: 420px;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #f8fafc;
+      line-height: 1.55;
+      font-size: 13px;
+    }
+    .config-warning code {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #fde68a;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="splash-screen">
+    
+    <img src="logo-waykanan.png" alt="Logo Kabupaten Way Kanan" class="splash-logo" />
+    <h1 class="splash-title">e-AKIP OPD</h1>
+    <p class="splash-sub">Inspektorat Daerah Kabupaten Way Kanan<br />Evaluasi Akuntabilitas Kinerja &bull; PermenPANRB No. 88/2021</p>
+    <div id="splash-spinner" class="spinner"></div>
+    <div id="splash-hint" class="splash-hint">Menghubungkan ke server aplikasi...</div>
+
+    <div id="fallback-box" class="fallback-box">
+      <p>Koneksi ke server membutuhkan waktu lebih lama dari biasanya. Anda dapat memuat ulang halaman atau membuka aplikasi langsung di tab baru.</p>
+      <div class="btn-row">
+        <button type="button" class="btn-action btn-ghost" onclick="reloadApp()">Muat Ulang</button>
+        <a id="direct-open-link" class="btn-action btn-gold" href="#" target="_blank" rel="noopener noreferrer">Buka Langsung</a>
+      </div>
+    </div>
+  </div>
+
+  <iframe
+    id="gas-frame"
+    title="e-AKIP OPD Inspektorat Daerah Kabupaten Way Kanan"
+    allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen"
+    allowfullscreen="true"
+    loading="eager"
+    referrerpolicy="strict-origin-when-cross-origin"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-top-navigation-by-user-activation"
+  ></iframe>
+
+  <script>
+    // =========================================================================
+    // GANTI URL DI BAWAH DENGAN URL DEPLOYMENT WEB APP GOOGLE APPS SCRIPT (/exec)
+    // Contoh: 'https://script.google.com/macros/s/AKfycbxxxxxxxx/exec'
+    // =========================================================================
+    var GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzxJk11b7WXzg-u1g1IjjkyUrWLFxoQMBluHSiO1eSvlqTNBniR_EbmiHTn-KG1owP2Tw/exec';
+
+    var frameEl = document.getElementById('gas-frame');
+    var splashEl = document.getElementById('splash-screen');
+    var hintEl = document.getElementById('splash-hint');
+    var fallbackEl = document.getElementById('fallback-box');
+    var spinnerEl = document.getElementById('splash-spinner');
+    var directLinkEl = document.getElementById('direct-open-link');
+    var isLoaded = false;
+    var slowTimer = null;
+
+    function isValidGasUrl(url) {
+      return typeof url === 'string' && /^https:\/\/script\.google(usercontent)?\.com\//.test(url.trim()) && url.indexOf('PASTE_URL') === -1;
+    }
+
+    function showApp() {
+      if (isLoaded) return;
+      isLoaded = true;
+      if (slowTimer) clearTimeout(slowTimer);
+      frameEl.classList.add('ready');
+      splashEl.classList.add('hidden');
+    }
+
+    function reloadApp() {
+      isLoaded = false;
+      fallbackEl.classList.remove('show');
+      spinnerEl.style.display = 'block';
+      hintEl.textContent = 'Menghubungkan ulang ke server...';
+      bootApp();
+    }
+
+    function bootApp() {
+      var targetUrl = String(GAS_WEBAPP_URL || '').trim();
+      if (!isValidGasUrl(targetUrl)) {
+        spinnerEl.style.display = 'none';
+        hintEl.innerHTML =
+          '<div class="config-warning">' +
+          '<strong>URL Web App Belum Dipasang</strong><br/>' +
+          'Buka file <code>index.html</code> di repositori GitHub Anda, lalu ganti nilai ' +
+          '<code>GAS_WEBAPP_URL</code> dengan URL deployment Google Apps Script berakhiran <code>/exec</code>.' +
+          '</div>';
+        return;
+      }
+
+      directLinkEl.href = targetUrl;
+      frameEl.onload = function () {
+        showApp();
+      };
+      frameEl.src = targetUrl;
+
+      slowTimer = setTimeout(function () {
+        if (!isLoaded) {
+          hintEl.textContent = 'Masih memuat...';
+          fallbackEl.classList.add('show');
+        }
+      }, 9000);
+    }
+
+    window.addEventListener('DOMContentLoaded', bootApp);
+  </script>
+</body>
+</html>
